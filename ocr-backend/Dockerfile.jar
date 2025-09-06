@@ -1,0 +1,10 @@
+# Use this Dockerfile if you build the jar on your machine first.
+# Steps:
+#   mvn -B -DskipTests package   (from ocr-backend/)
+#   docker build -f Dockerfile.jar -t ocr-backend .
+FROM eclipse-temurin:17-jre
+RUN apt-get update && apt-get install -y tesseract-ocr tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY target/ocr-backend-0.0.1-SNAPSHOT.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","/app/app.jar"]
